@@ -1,0 +1,49 @@
+[project]
+name = "hass-anwb-laadpas"
+version = "0.1.0"
+description = "Home Assistant integration for the ANWB Laadpas"
+requires-python = ">=3.14.2"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest-homeassistant-custom-component==0.13.375",
+  "ruff==0.17.8",
+  "ty==1.5.0",
+]
+
+[tool.uv]
+package = false
+# Versions from package_constraints.txt of the Home Assistant version under test.
+constraint-dependencies = [
+  "anyio==4.14.2",
+  "bleak==3.0.2",
+  "bluetooth-auto-recovery==1.6.4",
+  "boto3==1.42.97",
+  "botocore==1.42.97",
+  "cffi==2.0.0",
+  "charset-normalizer==3.4.3",
+  "dbus-fast==5.0.22",
+  "grpcio==1.83.1",
+  "habluetooth==7.1.2",
+  "pycares==5.0.1",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S", "T20", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components"]
+
+[tool.ty.rules]
+# Home Assistant entities override attributes with properties by design.
+incompatible-property-override = "ignore"
+incompatible-mutable-override = "ignore"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

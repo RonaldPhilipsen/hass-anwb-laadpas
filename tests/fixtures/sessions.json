@@ -1,0 +1,25 @@
+{
+  "result": [
+    {
+      "id": "s-active", "sessionStatus": "ACTIVE", "profileId": "profile-1",
+      "sessionStartDateTime": "2026-12-20T09:30:00Z", "sessionEndDateTime": null,
+      "kWh": 4.5, "priceInclVat": 1.85, "currency": "EUR",
+      "address": "Teststraat 1", "city": "Utrecht", "operator": "Test Operator",
+      "isPrivate": false, "isValidatedWithMspCdr": false
+    },
+    {
+      "id": "s-invalid", "sessionStatus": "INVALID", "profileId": "profile-1",
+      "sessionStartDateTime": "2026-12-19T10:00:00Z", "sessionEndDateTime": "2026-12-19T10:01:00Z",
+      "kWh": 0.1, "priceInclVat": 0.5, "currency": "EUR",
+      "address": "Teststraat 1", "city": "Utrecht", "operator": "Test Operator",
+      "isPrivate": false, "isValidatedWithMspCdr": false
+    },
+    {
+      "id": "s-done", "sessionStatus": "COMPLETED", "profileId": "profile-1",
+      "sessionStartDateTime": "2026-12-18T17:05:00Z", "sessionEndDateTime": "2026-12-18T20:15:00Z",
+      "kWh": 20.25, "priceInclVat": 8.1, "currency": "EUR",
+      "address": "Voorbeeldlaan 2", "city": "Delft", "operator": "Other Operator",
+      "isPrivate": false, "isValidatedWithMspCdr": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Log in bij ANWB Laadpas",
+        "description": "Gebruik het e-mailadres en wachtwoord van de ANWB Laadpas-app. Home Assistant bewaart het wachtwoord niet.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log opnieuw in",
+        "description": "De login is verlopen. Log in met hetzelfde account.",
+        "data": {
+          "email": "E-mailadres",
+          "password": "Wachtwoord"
+        }
+      },
+      "code": {
+        "title": "Verificatiecode",
+        "description": "Je account gebruikt tweestapsverificatie. Vul de code in.",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Het e-mailadres of wachtwoord is onjuist.",
+      "invalid_code": "De code is onjuist. Probeer het opnieuw.",
+      "cannot_connect": "De ANWB Laadpas-dienst is niet bereikbaar. Probeer het later opnieuw.",
+      "login_page_changed": "De inlogpagina is anders dan deze integratie verwacht. Kijk of er een update van de integratie is."
+    },
+    "abort": {
+      "already_configured": "Dit account is al ingesteld.",
+      "reauth_successful": "Je bent weer ingelogd.",
+      "wrong_account": "Dit is een ander account. Log in met het oorspronkelijke account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_energy": {
+        "name": "Huidige sessie energie"
+      },
+      "current_cost": {
+        "name": "Huidige sessie kosten"
+      },
+      "current_start": {
+        "name": "Huidige sessie start"
+      },
+      "current_location": {
+        "name": "Huidige sessie locatie"
+      },
+      "last_energy": {
+        "name": "Laatste sessie energie"
+      },
+      "last_cost": {
+        "name": "Laatste sessie kosten"
+      },
+      "last_end": {
+        "name": "Laatste sessie einde"
+      },
+      "last_location": {
+        "name": "Laatste sessie locatie"
+      },
+      "month_energy": {
+        "name": "Energie deze maand"
+      },
+      "month_cost": {
+        "name": "Kosten deze maand"
+      },
+      "year_energy": {
+        "name": "Energie dit jaar"
+      },
+      "year_cost": {
+        "name": "Kosten dit jaar"
+      }
+    }
+  },
+  "exceptions": {
+    "login_expired": {
+      "message": "De login is verlopen. Log opnieuw in."
+    },
+    "update_failed": {
+      "message": "Bijwerken is mislukt: {error}"
+    }
+  }
+}

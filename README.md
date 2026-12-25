@@ -10,9 +10,14 @@ This project is not from ANWB or Deftpower, the company behind the app. It uses 
 
 You need Home Assistant 2026.10 or later.
 
-1. In HACS, add this repository as a custom repository of the type "Integration".
-2. Download "ANWB Laadpas" in HACS.
-3. Restart Home Assistant.
+1. Open HACS in Home Assistant.
+2. Open the menu with the three dots, and select **Custom repositories**.
+3. Enter `https://github.com/RonaldPhilipsen/hass-anwb-laadpas` as the repository.
+4. Select **Integration** as the type, and select **Add**.
+5. Search for "ANWB Laadpas" in HACS, and select **Download**.
+6. Restart Home Assistant.
+
+HACS can only install from GitHub, so it uses the GitHub mirror of this project. The project itself is on [git.rphilipsen.nl](https://git.rphilipsen.nl/ronald245/hass-anwb-laadpas).
 
 Without HACS, copy the folder `custom_components/anwb_laadpas` to the `custom_components` folder of your Home Assistant configuration. Then restart Home Assistant.
 
@@ -63,3 +68,9 @@ mise run check    # ruff, ty and the other hooks
 ```
 
 The script `scripts/probe.py` tests the login and saves anonymized answers of the service in `probe-output`. Start it with `uv run scripts/probe.py`.
+
+## Release
+
+The `Release` workflow on Forgejo makes the versions after each merge to `main`. The program semVersie reads the title of the pull request. If the title has no type, it reads the commit messages. `fix:` gives a patch version, `feat:` gives a minor version, and `!` (a breaking change) gives a major version.
+
+The workflow writes the version in `manifest.json`, and commits and tags that change. The manifest on `main` always has the version `0.0.0`. Then the workflow creates the release on Forgejo, with the file `anwb_laadpas.zip` for HACS. The push mirror copies the tag to GitHub, but not the release. The workflow copies the release with the secret `GH_RELEASE_TOKEN`. This is a fine-grained GitHub token for the mirror, with read and write access to "Contents".

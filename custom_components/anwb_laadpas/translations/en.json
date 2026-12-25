@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to ANWB Laadpas",
+        "description": "Use the email address and password of the ANWB Laadpas app. Home Assistant does not save the password.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The login expired. Sign in with the same account.",
+        "data": {
+          "email": "Email address",
+          "password": "Password"
+        }
+      },
+      "code": {
+        "title": "Two-factor code",
+        "description": "Your account uses two-factor login. Enter the code.",
+        "data": {
+          "code": "Code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The email address or password is wrong.",
+      "invalid_code": "The code is wrong. Try again.",
+      "cannot_connect": "The ANWB Laadpas service is not available. Try again later.",
+      "login_page_changed": "The login page is different from what this integration expects. Look for an update of the integration."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "You are signed in again.",
+      "wrong_account": "This is a different account. Sign in with the original account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_energy": {
+        "name": "Current session energy"
+      },
+      "current_cost": {
+        "name": "Current session cost"
+      },
+      "current_start": {
+        "name": "Current session start"
+      },
+      "current_location": {
+        "name": "Current session location"
+      },
+      "last_energy": {
+        "name": "Last session energy"
+      },
+      "last_cost": {
+        "name": "Last session cost"
+      },
+      "last_end": {
+        "name": "Last session end"
+      },
+      "last_location": {
+        "name": "Last session location"
+      },
+      "month_energy": {
+        "name": "Energy this month"
+      },
+      "month_cost": {
+        "name": "Cost this month"
+      },
+      "year_energy": {
+        "name": "Energy this year"
+      },
+      "year_cost": {
+        "name": "Cost this year"
+      }
+    }
+  },
+  "exceptions": {
+    "login_expired": {
+      "message": "The login expired. Sign in again."
+    },
+    "update_failed": {
+      "message": "The update failed: {error}"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[tools]
+python = "3.14"
+uv = "0.14.0"
+prek = "0.6.2"
+
+[hooks]
+postinstall = ["uv sync", "prek install --prepare-hooks"]
+
+[tasks.check]
+run = "prek run --all-files"
+
+[tasks.test]
+run = "uv run pytest -n auto"

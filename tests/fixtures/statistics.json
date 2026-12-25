@@ -1,0 +1,19 @@
+{
+  "years": [
+    {
+      "year": 2026,
+      "ac": {"totalCount": 9, "totalKwh": 200.5, "totalCostsExclVat": 66.12, "totalCostsInclVat": 80.0, "currency": "EUR"},
+      "dc": {"totalCount": 1, "totalKwh": 30.0, "totalCostsExclVat": 16.53, "totalCostsInclVat": 20.0, "currency": "EUR"},
+      "unknown": {"totalCount": 1, "totalKwh": 9.5, "totalCostsExclVat": 4.13, "totalCostsInclVat": 5.0, "currency": "EUR"},
+      "months": [
+        {
+          "month": 12,
+          "ac": {"totalCount": 2, "totalKwh": 40.0, "totalCostsExclVat": 13.22, "totalCostsInclVat": 16.0, "currency": "EUR"},
+          "dc": {"totalCount": 0, "totalKwh": 0.0, "totalCostsExclVat": 0.0, "totalCostsInclVat": 0.0, "currency": "EUR"},
+          "unknown": {"totalCount": 0, "totalKwh": 0.0, "totalCostsExclVat": 0.0, "totalCostsInclVat": 0.0, "currency": "EUR"},
+          "days": null
+        }
+      ]
+    }
+  ]
+}
