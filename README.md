@@ -45,6 +45,8 @@ Home Assistant does not save your password. It saves a login token and renews it
 | Energy this month, Cost this month | Totals of this month |
 | Energy this year, Cost this year | Totals of this year |
 
+The two location entities are off by default, because each user of your Home Assistant can read the address of the charger. To use them, open the entity and turn it on.
+
 Costs are in euros and include VAT. A session in another currency adds energy, but no cost.
 
 The integration asks for new data every 15 minutes, and every 2 minutes during a session.
@@ -60,6 +62,8 @@ If you remove the integration, the statistics stay. You can delete them in **Dev
 ## Problems
 
 Open the integration page and download the diagnostics. The file contains times, energy and prices of recent sessions. It does not contain your name, addresses, identifiers or login tokens.
+
+Then [open an issue on GitHub](https://github.com/RonaldPhilipsen/hass-anwb-laadpas/issues) and add the file.
 
 <!-- ha-marketplace:exclude-start -->
 ## Development

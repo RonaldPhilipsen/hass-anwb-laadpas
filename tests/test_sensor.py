@@ -3,6 +3,7 @@
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant, State
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from .server import FakeServer
@@ -37,9 +38,33 @@ async def test_active_session_values(
     assert value(hass, "current_session_energy") == "4.5"
     assert value(hass, "current_session_cost") == "1.85"
     assert value(hass, "current_session_start") == "2026-12-20T09:30:00+00:00"
-    assert value(hass, "current_session_location") == "Teststraat 1, Utrecht"
+
+
+async def test_locations_are_off_by_default(
+    hass: HomeAssistant, loaded: MockConfigEntry
+) -> None:
+    """An address shows where the driver was, so the user must choose it."""
+    registry = er.async_get(hass)
+    for key in ("current_session_location", "last_session_location"):
+        assert hass.states.get(PREFIX + key) is None
+        registered = registry.async_get(PREFIX + key)
+        assert registered
+        assert registered.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+
+
+@pytest.mark.usefixtures("all_entities_on")
+async def test_locations_after_the_user_turns_them_on(
+    hass: HomeAssistant, loaded: MockConfigEntry, server: FakeServer
+) -> None:
+    """The sensors show the address and the operator of the charger."""
     location = get(hass, PREFIX + "current_session_location")
+    assert location.state == "Teststraat 1, Utrecht"
     assert location.attributes["operator"] == "Test Operator"
+    assert value(hass, "last_session_location") == "Voorbeeldlaan 2, Delft"
+    server.sessions["result"].pop(0)
+    await loaded.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert value(hass, "current_session_location") == "unknown"
 
 
 async def test_active_session_without_kwh_and_price_is_unknown(
@@ -72,12 +97,11 @@ async def test_no_active_session_is_unknown_and_charging_off(
     await loaded.runtime_data.async_refresh()
     await hass.async_block_till_done()
     assert get(hass, CHARGING).state == "off"
-    for key in ("energy", "cost", "start", "location"):
+    for key in ("energy", "cost", "start"):
         assert value(hass, f"current_session_{key}") == "unknown"
     assert value(hass, "last_session_energy") == "20.25"
     assert value(hass, "last_session_cost") == "8.1"
     assert value(hass, "last_session_end") == "2026-12-18T20:15:00+00:00"
-    assert value(hass, "last_session_location") == "Voorbeeldlaan 2, Delft"
 
 
 async def test_totals(hass: HomeAssistant, loaded: MockConfigEntry) -> None:

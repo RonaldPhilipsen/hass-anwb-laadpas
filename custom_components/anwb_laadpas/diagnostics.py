@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 
 from .coordinator import LaadpasConfigEntry
@@ -26,10 +27,15 @@ async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: LaadpasConfigEntry
 ) -> dict[str, Any]:
     """Return the diagnostics of one account."""
-    coordinator = entry.runtime_data
-    return {
-        "last_update_success": coordinator.last_update_success,
+    result = {
+        "state": entry.state.value,
         "token_expires_at": entry.data["expires_at"],
+    }
+    if entry.state is not ConfigEntryState.LOADED:
+        return result
+    coordinator = entry.runtime_data
+    return result | {
+        "last_update_success": coordinator.last_update_success,
         "profiles": [
             {
                 "active": _session(data.active),

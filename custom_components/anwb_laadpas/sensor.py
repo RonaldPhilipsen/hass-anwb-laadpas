@@ -90,6 +90,8 @@ def _place(key: str, session: Callable[[ProfileData], Session | None]):
     return LaadpasSensorDescription(
         key=key,
         translation_key=key,
+        # Every user of Home Assistant can read where the driver was.
+        entity_registry_enabled_default=False,
         value=lambda data: _location(session(data)),
         attributes=lambda data: _operator(session(data)),
     )

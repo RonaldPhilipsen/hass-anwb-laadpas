@@ -2,6 +2,8 @@
 
 import logging
 import time
+from collections.abc import Generator
+from unittest.mock import PropertyMock, patch
 
 import pytest
 from homeassistant.components.recorder import Recorder
@@ -11,7 +13,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 
 from custom_components.anwb_laadpas.const import DOMAIN
 
-from .server import EMAIL, USER_ID, FakeServer
+from .server import USER_ID, FakeServer
 
 # The test plugin logs every SQL statement of the recorder.
 logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
@@ -35,7 +37,7 @@ def entry(hass: HomeAssistant) -> MockConfigEntry:
     """Return an account that is already signed in."""
     entry = MockConfigEntry(
         domain=DOMAIN,
-        title=EMAIL,
+        title="ANWB account",
         unique_id=USER_ID,
         data={
             "access_token": "access-1",
@@ -46,6 +48,16 @@ def entry(hass: HomeAssistant) -> MockConfigEntry:
     )
     entry.add_to_hass(hass)
     return entry
+
+
+@pytest.fixture
+def all_entities_on() -> Generator[None]:
+    """Turn on the entities that are off by default."""
+    with patch(
+        "homeassistant.helpers.entity.Entity.entity_registry_enabled_default",
+        PropertyMock(return_value=True),
+    ):
+        yield
 
 
 @pytest.fixture

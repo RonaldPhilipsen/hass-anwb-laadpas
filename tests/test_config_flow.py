@@ -32,7 +32,7 @@ async def test_user_flow_creates_entry(hass: HomeAssistant, server: FakeServer) 
     """The entry keeps tokens, but never the password."""
     result = await start(hass)
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == EMAIL
+    assert result["title"] == "ANWB account"
     assert result["result"].unique_id == USER_ID
     assert set(result["data"]) == {
         "access_token",
