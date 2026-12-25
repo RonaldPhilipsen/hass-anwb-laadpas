@@ -1,8 +1,10 @@
 {
   "domain": "anwb_laadpas",
   "name": "ANWB Laadpas",
+  "categories": ["energy.ev_charging"],
   "codeowners": [],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "dependencies": ["recorder"],
   "documentation": "https://git.rphilipsen.nl/ronald245/hass-anwb-laadpas",
   "integration_type": "service",

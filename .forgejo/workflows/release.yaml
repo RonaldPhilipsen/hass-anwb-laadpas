@@ -1,5 +1,5 @@
 # Forgejo runs this workflow. The push mirror of the repository copies the
-# branches and the tags to GitHub, where GitHub Actions is off.
+# branches and the tags to GitHub, which runs only .github/workflows.
 #
 # Secret:
 #   GH_RELEASE_TOKEN  GitHub token (fine-grained) for the mirror: contents, read
@@ -61,7 +61,7 @@ jobs:
           git commit -m "chore: set version to ${TAG#v}" "$manifest"
           git tag "$TAG"
           git push "https://x-access-token:$TOKEN@${GITHUB_SERVER_URL#https://}/$GITHUB_REPOSITORY.git" "$TAG"
-          # HACS needs the files of the integration at the top of the zip file
+          # The Marketplace needs the files of the integration at the top of the zip file
           git archive --format=zip -o anwb_laadpas.zip "$TAG:custom_components/anwb_laadpas"
       - name: Create the release on Forgejo
         env:

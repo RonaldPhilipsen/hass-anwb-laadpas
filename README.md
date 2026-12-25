@@ -6,20 +6,25 @@ The integration only reads data. It cannot start or stop a session.
 
 This project is not from ANWB or Deftpower, the company behind the app. It uses the private API of the ANWB Laadpas app. ANWB or Deftpower can change or block this API without notice.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 You need Home Assistant 2026.10 or later.
 
-1. Open HACS in Home Assistant.
-2. Open the menu with the three dots, and select **Custom repositories**.
-3. Enter `https://github.com/RonaldPhilipsen/hass-anwb-laadpas` as the repository.
-4. Select **Integration** as the type, and select **Add**.
-5. Search for "ANWB Laadpas" in HACS, and select **Download**.
-6. Restart Home Assistant.
+[![Open this repository in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=RonaldPhilipsen&repository=hass-anwb-laadpas&category=integration)
 
-HACS can only install from GitHub, so it uses the GitHub mirror of this project. The project itself is on [git.rphilipsen.nl](https://git.rphilipsen.nl/ronald245/hass-anwb-laadpas).
+In Home Assistant 2026.11 or later, use the Marketplace:
 
-Without HACS, copy the folder `custom_components/anwb_laadpas` to the `custom_components` folder of your Home Assistant configuration. Then restart Home Assistant.
+1. Select the button above. You can also go to **Settings > Marketplace**, select **Add from link**, and enter `https://github.com/RonaldPhilipsen/hass-anwb-laadpas`.
+2. If Home Assistant asks for a GitHub connection, connect your GitHub account.
+3. Install "ANWB Laadpas". If Home Assistant asks for a restart, restart it.
+
+In Home Assistant 2026.10, use HACS (the community store before the Marketplace). Add the same address as a custom repository of the type **Integration**, download "ANWB Laadpas", and restart Home Assistant.
+
+The Marketplace and HACS can only install from GitHub, so they use the GitHub mirror of this project. The project itself is on [git.rphilipsen.nl](https://git.rphilipsen.nl/ronald245/hass-anwb-laadpas).
+
+To install without them, copy the folder `custom_components/anwb_laadpas` to the `custom_components` folder of your Home Assistant configuration. Then restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
@@ -56,6 +61,7 @@ If you remove the integration, the statistics stay. You can delete them in **Dev
 
 Open the integration page and download the diagnostics. The file contains times, energy and prices of recent sessions. It does not contain your name, addresses, identifiers or login tokens.
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 
 Install [mise](https://mise.jdx.dev), then run these commands in the repository:
@@ -73,4 +79,5 @@ The script `scripts/probe.py` tests the login and saves anonymized answers of th
 
 The `Release` workflow on Forgejo makes the versions after each merge to `main`. The program semVersie reads the title of the pull request. If the title has no type, it reads the commit messages. `fix:` gives a patch version, `feat:` gives a minor version, and `!` (a breaking change) gives a major version.
 
-The workflow writes the version in `manifest.json`, and commits and tags that change. The manifest on `main` always has the version `0.0.0`. Then the workflow creates the release on Forgejo, with the file `anwb_laadpas.zip` for HACS. The push mirror copies the tag to GitHub, but not the release. The workflow copies the release with the secret `GH_RELEASE_TOKEN`. This is a fine-grained GitHub token for the mirror, with read and write access to "Contents".
+The workflow writes the version in `manifest.json`, and commits and tags that change. The manifest on `main` always has the version `0.0.0`. Then the workflow creates the release on Forgejo, with the file `anwb_laadpas.zip` for the Marketplace. The push mirror copies the tag to GitHub, but not the release. The workflow copies the release with the secret `GH_RELEASE_TOKEN`. This is a fine-grained GitHub token for the mirror, with read and write access to "Contents".
+<!-- ha-marketplace:exclude-end -->
